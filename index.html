@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseTracker - Manage Your Money</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <div class="logo-group">
+                <div class="logo-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                        <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+                    </svg>
+                </div>
+                <div class="logo">Expense<span>Tracker.</span></div>
+            </div>
+            <p class="navbar-subtitle">Personal Finance Dashboard</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="welcome">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Track your income and manage your expenses effortlessly.</p>
+            </div>
+            <div class="date-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                    <line x1="16" x2="16" y1="2" y2="6"/>
+                    <line x1="8" x2="8" y1="2" y2="6"/>
+                    <line x1="3" x2="21" y1="10" y2="10"/>
+                </svg>
+                <span class="date-display" id="current-date"></span>
+            </div>
+        </section>
+
+        <section class="summary-cards">
+            <div class="summary-card balance-card">
+                <div class="card-top">
+                    <p>Total Balance</p>
+                    <div class="card-icon balance-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="14" x="2" y="5" rx="2"/>
+                            <line x1="2" x2="22" y1="10" y2="10"/>
+                        </svg>
+                    </div>
+                </div>
+                <h2 id="balance">₹0.00</h2>
+                <span>Your available balance</span>
+            </div>
+
+            <div class="summary-card income-card">
+                <div class="card-top">
+                    <p>Total Income</p>
+                    <div class="card-icon income-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                            <polyline points="16 7 22 7 22 13"/>
+                        </svg>
+                    </div>
+                </div>
+                <h2 id="income">₹0.00</h2>
+                <span>Money received</span>
+            </div>
+
+            <div class="summary-card expense-card">
+                <div class="card-top">
+                    <p>Total Expenses</p>
+                    <div class="card-icon expense-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/>
+                            <polyline points="16 17 22 17 22 11"/>
+                        </svg>
+                    </div>
+                </div>
+                <h2 id="expense">₹0.00</h2>
+                <span>Money spent</span>
+            </div>
+        </section>
+
+        <section class="card-panel form-section">
+            <div class="section-header">
+                <h2>Add New Transaction</h2>
+                <p>Record an income or expense entry to update your balance.</p>
+            </div>
+            <form id="transaction-form">
+                <div class="form-grid">
+                    <div class="form-group form-group-wide">
+                        <label for="description">Description</label>
+                        <input type="text" id="description" placeholder="e.g. Grocery shopping, Freelance payment" required maxlength="60">
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="type">Transaction Type</label>
+                        <select id="type" required>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="Salary">Salary</option>
+                            <option value="Food">Food</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Education">Education</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="add-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="12" x2="12" y1="5" y2="19"/>
+                            <line x1="5" x2="19" y1="12" y2="12"/>
+                        </svg>
+                        Add Transaction
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card-panel history-section">
+            <div class="history-header">
+                <div>
+                    <h2>Transaction History</h2>
+                    <p>View, filter, and manage your recorded transactions.</p>
+                </div>
+                <div class="filter-wrapper">
+                    <select id="filter" aria-label="Filter transactions">
+                        <option value="all">All Transactions</option>
+                        <option value="income">Income Only</option>
+                        <option value="expense">Expenses Only</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th class="text-right">Amount</th>
+                            <th class="text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transaction-list"></tbody>
+                </table>
+                <div id="empty-message" class="empty-state">
+                    <div class="empty-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="9" x2="15" y1="15" y2="15"/>
+                        </svg>
+                    </div>
+                    <p class="empty-title">No transactions yet</p>
+                    <p class="empty-subtitle">Add your first income or expense above to get started.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 ExpenseTracker. Manage your money wisely.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
